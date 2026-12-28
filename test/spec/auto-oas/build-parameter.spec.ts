@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, it, expect } from 'vitest';
 import { SchemaObject, ParameterObject } from '../../../src/oas/v3.1';
 import { RunsLikeAValSan } from 'valsan';
 import { buildParameter } from '../../../src/auto-oas';
@@ -34,16 +34,12 @@ describe('buildParameter', () => {
 			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
-		const param: ParameterObject = buildParameter(
-			'q',
-			optionalVal,
-			'query'
-		);
+		const param: ParameterObject = buildParameter('q', optionalVal, 'query');
 
 		expect(param).toBeDefined();
 		expect(param.name).toBe('q');
 		expect(param.in).toBe('query');
-		expect(param.required).toBeFalse();
+		expect(param.required).toBe(false);
 		expect((param.schema as SchemaObject).type).toBe('string');
 	});
 
@@ -72,9 +68,9 @@ describe('buildParameter', () => {
 		const h = buildParameter('X-Token', headerVal, 'header');
 		const q = buildParameter('q', queryVal, 'query');
 
-		expect(p.required).toBeTrue();
-		expect(h.required).toBeTrue();
-		expect(q.required).toBeFalse();
+		expect(p.required).toBe(true);
+		expect(h.required).toBe(true);
+		expect(q.required).toBe(false);
 	});
 
 	it('propagates schema.format from valsan into parameter.schema', () => {

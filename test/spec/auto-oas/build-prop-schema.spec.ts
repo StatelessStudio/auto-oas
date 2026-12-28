@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, it, expect } from 'vitest';
 import { SchemaObject } from '../../../src';
 import {
 	RunsLikeAValSan,
@@ -167,9 +167,7 @@ describe('buildPropSchema', () => {
 				new C() as unknown as RunsLikeAValSan,
 			]);
 
-			const schema = buildPropSchema(
-				composed as unknown as RunsLikeAValSan
-			);
+			const schema = buildPropSchema(composed as unknown as RunsLikeAValSan);
 
 			expect(schema.description).toBe('from A; from B; from C');
 		});
@@ -222,9 +220,7 @@ describe('buildPropSchema', () => {
 				new Three() as unknown as RunsLikeAValSan,
 			]);
 
-			const schema = buildPropSchema(
-				nested as unknown as RunsLikeAValSan
-			);
+			const schema = buildPropSchema(nested as unknown as RunsLikeAValSan);
 
 			expect(schema.description).toBe('one; two; three');
 		});
