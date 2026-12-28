@@ -4,15 +4,26 @@ import { RunsLikeAValSan } from 'valsan';
 import { buildParameter } from '../../../src/auto-oas';
 
 describe('buildParameter', () => {
-	it('propagates valsan.example to parameter.example', () => {
+	it('propagates valsan example to parameter.example', () => {
 		const valSan = {
 			type: 'string',
 			rules: () => ({}),
-			example: 'bar-example',
+			getExample: () => 'bar-example',
 		} as unknown as RunsLikeAValSan;
 
 		const param: ParameterObject = buildParameter('foo', valSan, 'query');
 		expect(param.example).toBe('bar-example');
+	});
+
+	it('ignores undefined valsan example', () => {
+		const valSan = {
+			type: 'string',
+			rules: () => ({}),
+			getExample: () => undefined,
+		} as unknown as RunsLikeAValSan;
+
+		const param: ParameterObject = buildParameter('foo', valSan, 'query');
+		expect(param.example).toBeUndefined();
 	});
 
 	it('sets required correctly for optional query param', () => {
@@ -20,6 +31,7 @@ describe('buildParameter', () => {
 			type: 'string',
 			rules: () => ({}),
 			options: { isOptional: true },
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const param: ParameterObject = buildParameter(
@@ -40,17 +52,20 @@ describe('buildParameter', () => {
 			type: 'string',
 			rules: () => ({}),
 			options: { isOptional: true },
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const headerVal = {
 			type: 'string',
 			rules: () => ({}),
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const queryVal = {
 			type: 'string',
 			rules: () => ({}),
 			options: { isOptional: true },
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const p = buildParameter('id', pathVal, 'path');
@@ -67,6 +82,7 @@ describe('buildParameter', () => {
 			type: 'string',
 			rules: () => ({}),
 			format: 'date-time',
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const param = buildParameter('ts', valWithFormat, 'query');
@@ -77,6 +93,7 @@ describe('buildParameter', () => {
 		const valNoFormat = {
 			type: 'string',
 			rules: () => ({}),
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const param = buildParameter('foo', valNoFormat, 'query');
@@ -88,6 +105,7 @@ describe('buildParameter', () => {
 			type: 'string',
 			rules: () => ({}),
 			format: 'uuid',
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		// Simulate a schema with a pre-existing format (should be overwritten)

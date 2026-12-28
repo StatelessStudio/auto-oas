@@ -16,8 +16,9 @@ export function buildPropSchema(valsan: RunsLikeAValSan): SchemaObject {
 	}
 
 	// Propagate example if present
-	if (valsan.example) {
-		prop.example = valsan.example;
+	const example = valsan.getExample();
+	if (example !== undefined) {
+		prop.example = example;
 	}
 
 	for (const ruleKey in rules) {

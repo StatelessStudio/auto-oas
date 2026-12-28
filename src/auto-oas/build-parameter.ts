@@ -23,8 +23,9 @@ export function buildParameter(
 	}
 
 	// Propagate example if present
-	if (valSan.example) {
-		param.example = valSan.example;
+	const example = valSan.getExample();
+	if (example !== undefined) {
+		param.example = example;
 	}
 
 	return param;

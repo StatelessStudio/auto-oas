@@ -9,15 +9,26 @@ import {
 import { buildPropSchema } from '../../../src';
 
 describe('buildPropSchema', () => {
-	it('propagates valsan.example to schema.example', () => {
+	it('propagates valsan getExample to schema.example', () => {
 		const valSan = {
 			type: 'string',
 			rules: () => ({}),
-			example: 'foo-example',
+			getExample: () => 'foo-example',
 		} as unknown as RunsLikeAValSan;
 
 		const schema: SchemaObject = buildPropSchema(valSan);
 		expect(schema.example).toBe('foo-example');
+	});
+
+	it('ignores undefined valsan example', () => {
+		const valSan = {
+			type: 'string',
+			rules: () => ({}),
+			getExample: () => undefined,
+		} as unknown as RunsLikeAValSan;
+
+		const schema: SchemaObject = buildPropSchema(valSan);
+		expect(schema.example).toBeUndefined();
 	});
 
 	it('maps validator type to schema type', () => {
@@ -59,6 +70,7 @@ describe('buildPropSchema', () => {
 		const v = {
 			type: 'string',
 			rules: () => undefined,
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const s = buildPropSchema(v);
@@ -70,6 +82,7 @@ describe('buildPropSchema', () => {
 			type: 'string',
 			rules: () => ({}),
 			format: 'email',
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const s = buildPropSchema(v);
@@ -80,6 +93,7 @@ describe('buildPropSchema', () => {
 		const v = {
 			type: 'string',
 			rules: () => ({}),
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const s = buildPropSchema(v);
@@ -89,6 +103,7 @@ describe('buildPropSchema', () => {
 	it('falls back to string when type is missing', () => {
 		const noType = {
 			rules: () => ({}),
+			getExample: () => undefined,
 		} as unknown as RunsLikeAValSan;
 
 		const s = buildPropSchema(noType);
@@ -164,6 +179,9 @@ describe('buildPropSchema', () => {
 				type = 'string';
 				rules() {
 					return { nothing: {} };
+				}
+				getExample() {
+					return undefined;
 				}
 			}
 
