@@ -52,6 +52,13 @@ More detailed documentation for the `auto-oas` helper utilities (small helpers t
 
 - `docs/auto-oas.md` — API reference and examples for `buildPropSchema`, `buildObjectSchema`, and `buildParameter`.
 
-## Contributing & Development
+## Contributing
 
-See [contributing.md](docs/contributing/contributing.md) for information on how to develop or contribute to this project!
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE.md).
+
