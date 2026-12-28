@@ -1,11 +1,7 @@
 import { OAuthFlowsObject } from '../security';
 
 export type SecuritySchemeType =
-	| 'apiKey'
-	| 'http'
-	| 'mutualTLS'
-	| 'oauth2'
-	| 'openIdConnect';
+	'apiKey' | 'http' | 'mutualTLS' | 'oauth2' | 'openIdConnect';
 
 export interface BaseSecurityScheme {
 	type: SecuritySchemeType;

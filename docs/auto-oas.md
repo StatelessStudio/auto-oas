@@ -15,7 +15,11 @@ These helpers are intentionally tiny and only aim to convert the validator/sanit
 From the source in this repository (relative path):
 
 ```ts
-import { buildPropSchema, buildObjectSchema, buildParameter } from '../src/auto-oas';
+import {
+	buildPropSchema,
+	buildObjectSchema,
+	buildParameter,
+} from '../src/auto-oas';
 ```
 
 From the published package (example):

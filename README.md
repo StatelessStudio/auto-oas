@@ -16,15 +16,15 @@ import { OpenAPIObject, SchemaObject } from './src/oas/v3.1';
 const doc: OpenAPIObject = {
 	openapi: '3.1.0',
 	info: { title: 'Sample API', version: '1.0.0' },
-	paths: {}
+	paths: {},
 };
 
 const petSchema: SchemaObject = {
 	type: 'object',
 	properties: {
 		id: { type: 'integer' },
-		name: { type: 'string' }
-	}
+		name: { type: 'string' },
+	},
 };
 ```
 
@@ -37,7 +37,7 @@ import { OpenAPIObject } from 'auto-oas/oas/v3.1';
 const doc: OpenAPIObject = {
 	openapi: '3.1.0',
 	info: { title: 'My API', version: '1.0.0' },
-	paths: {}
+	paths: {},
 };
 ```
 
@@ -61,4 +61,3 @@ More detailed documentation for the `auto-oas` helper utilities (small helpers t
 ## License
 
 Licensed under the [MIT License](LICENSE.md).
-
