@@ -1,4 +1,4 @@
-import 'jasmine';
+import { describe, it, expect } from 'vitest';
 import { SchemaObject } from '../../../src/oas/v3.1';
 import {
 	RunsLikeAValSan,

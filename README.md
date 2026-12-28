@@ -16,15 +16,15 @@ import { OpenAPIObject, SchemaObject } from './src/oas/v3.1';
 const doc: OpenAPIObject = {
 	openapi: '3.1.0',
 	info: { title: 'Sample API', version: '1.0.0' },
-	paths: {}
+	paths: {},
 };
 
 const petSchema: SchemaObject = {
 	type: 'object',
 	properties: {
 		id: { type: 'integer' },
-		name: { type: 'string' }
-	}
+		name: { type: 'string' },
+	},
 };
 ```
 
@@ -37,7 +37,7 @@ import { OpenAPIObject } from 'auto-oas/oas/v3.1';
 const doc: OpenAPIObject = {
 	openapi: '3.1.0',
 	info: { title: 'My API', version: '1.0.0' },
-	paths: {}
+	paths: {},
 };
 ```
 
@@ -52,6 +52,12 @@ More detailed documentation for the `auto-oas` helper utilities (small helpers t
 
 - `docs/auto-oas.md` — API reference and examples for `buildPropSchema`, `buildObjectSchema`, and `buildParameter`.
 
-## Contributing & Development
+## Contributing
 
-See [contributing.md](docs/contributing/contributing.md) for information on how to develop or contribute to this project!
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
+
+## License
+
+Licensed under the [MIT License](LICENSE.md).

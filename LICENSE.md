@@ -1,4 +1,6 @@
-Copyright (c) 2022 auto-oas and others
+Copyright (c) 2026 Stateless Studio, riao-project, and others
+
+MIT
 
 Permission is hereby granted, free of charge, to any person obtaining
 a copy of this software and associated documentation files (the

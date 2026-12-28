@@ -36,8 +36,6 @@ export function buildObjectSchema(
 		return buildArrayValSanSchema(sanitizer as ArrayValSan);
 	}
 	else {
-		return buildObjectValSanSchema(
-			sanitizer as ObjectSanitizer | ObjectValSan
-		);
+		return buildObjectValSanSchema(sanitizer as ObjectSanitizer | ObjectValSan);
 	}
 }
