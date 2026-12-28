@@ -7,7 +7,7 @@ import {
 	ComposedValSan,
 	ArrayValSan,
 } from 'valsan';
-import { ObjectSanitizer } from 'valsan/object-sanitizer';
+import { ObjectSanitizer } from 'valsan';
 import { buildObjectSchema } from '../../../src/auto-oas';
 
 describe('buildObjectSchema', () => {
